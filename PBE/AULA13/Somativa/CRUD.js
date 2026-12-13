@@ -1,8 +1,13 @@
 const entrada = require('readline-sync');
+const banco = require('./banco_informacoes');
 
-let usuarios = [];
+let usuarios = banco.carregarUsuarios();
 let proximoId = 1;
 let opcao = 0;
+
+if (usuarios.length > 0) {
+    proximoId = usuarios[usuarios.length - 1].id + 1;
+}
 
 // 1 - CREATE (Criar)
 function criarUsuario() {
@@ -17,6 +22,7 @@ function criarUsuario() {
 
     proximoId = proximoId + 1;
     usuarios.push(novoUsuario);
+    banco.salvarUsuarios(usuarios);
     console.log("Usuário criado com sucesso!");
 }
 
@@ -28,9 +34,9 @@ function listarUsuarios() {
         console.log("Nenhum usuário cadastrado.");
     } else {
         for (let i = 0; i < usuarios.length; i++) {
-        console.log(usuarios[i]);
+            console.log(usuarios[i]);
+        }
     }
-    }    
 }
 
 // 3 - UPDATE (Atualizar)
@@ -39,10 +45,11 @@ function atualizarUsuario() {
 
     for (let i = 0; i < usuarios.length; i++) {
         if (usuarios[i].id === id) {
-        usuarios[i].nome = entrada.question("Digite o novo nome: ");
-        usuarios[i].email = entrada.question("Digite o novo email: ");
-        console.log("Atualizado com sucesso!");
-        return; 
+            usuarios[i].nome = entrada.question("Digite o novo nome: ");
+            usuarios[i].email = entrada.question("Digite o novo email: ");
+            banco.salvarUsuarios(usuarios);
+            console.log("Atualizado com sucesso!");
+            return;
         }
     }
 
@@ -56,11 +63,12 @@ function deletarUsuario() {
 
     for (let i = 0; i < usuarios.length; i++) {
         if (usuarios[i].id !== id) {
-        novaLista.push(usuarios[i]); 
+            novaLista.push(usuarios[i]);
         }
     }
 
     usuarios = novaLista;
+    banco.salvarUsuarios(usuarios);
     console.log("Operação concluída!");
 }
 
