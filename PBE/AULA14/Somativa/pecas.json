@@ -1,0 +1,23 @@
+[
+  {
+    "id": 101,
+    "nome": "Rolamento Blindado 6204",
+    "setor": "Mecanica",
+    "quantidade": 25,
+    "status": "disponivel"
+  },
+  {
+    "id": 102,
+    "nome": "Sensor de Proximidade Indutivo",
+    "setor": "Eletrica",
+    "quantidade": 0,
+    "status": "esgotado"
+  },
+  {
+    "id": 103,
+    "nome": "Valvula Solenoide Pneumatica",
+    "setor": "Pneumatica",
+    "quantidade": 8,
+    "status": "disponivel"
+  }
+]

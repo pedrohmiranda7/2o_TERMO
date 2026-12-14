@@ -13,5 +13,10 @@
     "id": 3,
     "nome": "Bruno",
     "email": "bruno@email.com"
+  },
+  {
+    "id": 4,
+    "nome": "Rennan",
+    "email": "rennan@email.com"
   }
 ]
